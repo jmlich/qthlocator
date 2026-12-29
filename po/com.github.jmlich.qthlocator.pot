@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.github.jmlich.qthlocator\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 19:22+0100\n"
+"POT-Creation-Date: 2026-12-29 20:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,91 +17,107 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../qml/AddToLogPage.qml:48
+#: ../qml/AddToLogPage.qml:61
+msgid "Looking up the name on openstreetmap.org…"
+msgstr ""
+
+#: ../qml/AddToLogPage.qml:70
+msgid "Name from openstreetmap.org, © OpenStreetMap contributors"
+msgstr ""
+
+#: ../qml/AddToLogPage.qml:72
+msgid "No name found"
+msgstr ""
+
+#: ../qml/AddToLogPage.qml:88
+msgid "No connection to openstreetmap.org"
+msgstr ""
+
+#: ../qml/AddToLogPage.qml:118
 msgid "Contact details"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:61
+#: ../qml/AddToLogPage.qml:131
 msgid "Date and time"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:68
+#: ../qml/AddToLogPage.qml:138
 msgid "Select date and time"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:92
+#: ../qml/AddToLogPage.qml:162
 msgid "Set date and time"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:121 ../qml/ExportPage.qml:128
+#: ../qml/AddToLogPage.qml:191 ../qml/ExportPage.qml:145
 msgid "Band"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:127
+#: ../qml/AddToLogPage.qml:197
 msgid "e.g. PMR or UHF"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:131 ../qml/ExportPage.qml:121
+#: ../qml/AddToLogPage.qml:201 ../qml/ExportPage.qml:138
 msgid "Your call sign"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:140 ../qml/ExportPage.qml:122
+#: ../qml/AddToLogPage.qml:210 ../qml/ExportPage.qml:139
 msgid "Your station type"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:146 ../qml/AddToLogPage.qml:195
+#: ../qml/AddToLogPage.qml:216 ../qml/AddToLogPage.qml:291
 msgid "home, mobile, or portable"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:150 ../qml/ExportPage.qml:123
+#: ../qml/AddToLogPage.qml:220 ../qml/ExportPage.qml:140
 msgid "Your place"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:156
+#: ../qml/AddToLogPage.qml:229
 msgid "e.g. Mount Everest"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:160 ../qml/ExportPage.qml:124
+#: ../qml/AddToLogPage.qml:256 ../qml/ExportPage.qml:141
 msgid "Your altitude"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:164
+#: ../qml/AddToLogPage.qml:260
 msgid "in meters"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:169 ../qml/ExportPage.qml:125
+#: ../qml/AddToLogPage.qml:265 ../qml/ExportPage.qml:142
 msgid "Your locator"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:175 ../qml/AddToLogPage.qml:216
+#: ../qml/AddToLogPage.qml:271 ../qml/AddToLogPage.qml:312
 msgid "e.g. JN89GE"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:180
+#: ../qml/AddToLogPage.qml:276
 msgid "Station call sign"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:189
+#: ../qml/AddToLogPage.qml:285
 msgid "Station type"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:199
+#: ../qml/AddToLogPage.qml:295
 msgid "Station place"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:204
+#: ../qml/AddToLogPage.qml:300
 msgid "e.g. Mont Blanc"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:209
+#: ../qml/AddToLogPage.qml:305
 msgid "Station locator"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:221
+#: ../qml/AddToLogPage.qml:317
 msgid "Comment"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:229
+#: ../qml/AddToLogPage.qml:325
 msgid "Save"
 msgstr ""
 
@@ -109,60 +125,76 @@ msgstr ""
 msgid "Copied: %1"
 msgstr ""
 
-#: ../qml/ExportPage.qml:55 ../qml/LogPage.qml:35
-msgid "Export"
-msgstr ""
-
-#: ../qml/ExportPage.qml:76
-msgid "Contacts"
-msgstr ""
-
-#: ../qml/ExportPage.qml:85
-msgid "All contacts (%1)"
-msgstr ""
-
-#: ../qml/ExportPage.qml:97
-msgid "Diary form on cbpmr.cz"
-msgstr ""
-
-#: ../qml/ExportPage.qml:108
-msgid "Tap a value to copy it."
-msgstr ""
-
-#: ../qml/ExportPage.qml:126
-msgid "Start date"
-msgstr ""
-
-#: ../qml/ExportPage.qml:127
-msgid "Start time"
-msgstr ""
-
-#: ../qml/ExportPage.qml:155
-msgid "Contacts, one per line"
-msgstr ""
-
-#: ../qml/ExportPage.qml:178
-msgid "Copy contacts"
-msgstr ""
-
-#: ../qml/ExportPage.qml:191
-msgid "ADX file (ADIF in XML)"
-msgstr ""
-
-#: ../qml/ExportPage.qml:202
-msgid "Save and share ADX file"
-msgstr ""
-
-#: ../qml/ExportPage.qml:208
+#: ../qml/ExportPage.qml:53
 msgid "Cannot save %1"
 msgstr ""
 
-#: ../qml/ExportPage.qml:211
+#: ../qml/ExportPage.qml:56
 msgid "Saved to %1"
 msgstr ""
 
-#: ../qml/ExportPage.qml:243
-msgid "Share ADX file"
+#: ../qml/ExportPage.qml:71 ../qml/LogPage.qml:35
+msgid "Export"
+msgstr ""
+
+#: ../qml/ExportPage.qml:92
+msgid "Contacts"
+msgstr ""
+
+#: ../qml/ExportPage.qml:101
+msgid "All contacts (%1)"
+msgstr ""
+
+#: ../qml/ExportPage.qml:113
+msgid "Diary form on cbpmr.cz"
+msgstr ""
+
+#: ../qml/ExportPage.qml:124
+msgid ""
+"Fill the top of the form with these values. Then copy the contacts and paste "
+"them into the contact list of the form."
+msgstr ""
+
+#: ../qml/ExportPage.qml:143
+msgid "Start date"
+msgstr ""
+
+#: ../qml/ExportPage.qml:144
+msgid "Start time"
+msgstr ""
+
+#: ../qml/ExportPage.qml:157
+msgid "Contacts, one per line"
+msgstr ""
+
+#: ../qml/ExportPage.qml:180
+msgid "Copy contacts"
+msgstr ""
+
+#: ../qml/ExportPage.qml:193
+msgid "Open the cbpmr.cz form"
+msgstr ""
+
+#: ../qml/ExportPage.qml:204
+msgid "Files for logging programs"
+msgstr ""
+
+#: ../qml/ExportPage.qml:215
+msgid ""
+"ADIF text has no accents (Kuřim becomes Kurim). ADX is ADIF in XML and keeps "
+"them."
+msgstr ""
+
+#: ../qml/ExportPage.qml:227
+msgid "Share ADIF file (.adi)"
+msgstr ""
+
+#: ../qml/ExportPage.qml:239
+msgid "Share ADX file (.adx)"
+msgstr ""
+
+#: ../qml/ExportPage.qml:271
+msgid "Share file"
 msgstr ""
 
 #: ../qml/LogPage.qml:31 ../qml/Main.qml:84
