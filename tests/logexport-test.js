@@ -80,10 +80,13 @@ check("header of no records", JSON.parse(JSON.stringify(context.cbpmrHeader([]))
 check("header of a record without fields", JSON.parse(JSON.stringify(context.cbpmrHeader([{}]))), {
     callSign: "", type: "", place: "", altitude: "", locator: "", date: "", time: "", band: ""
 });
+check("header time rounded down to 5 minutes", context.cbpmrHeader([{ qsoDateTime: "2024-08-17T06:09:59Z" }]).time,
+      "08:05");
 check("header band in lowercase", context.cbpmrHeader([{ band: "cb" }]).band, "CB");
 check("header band not on cbpmr", context.cbpmrHeader([{ band: "70cm" }]).band, "70cm");
 
 check("cbpmr text of the trip", context.cbpmrText(trip),
+      "---Ještěd 1010m JO70LR---\n" +
       "08:05 Líša Sudislav / Sudislav JN89DX\n" +
       "08:15 Hanka Lhotka /p Ještěd JO70LR; 5\n" +
       "11:00 Jirka Hodonice /m JN79FG; R&S <test> \"ok\"\n" +
@@ -102,6 +105,8 @@ check("cbpmr text of all records", context.cbpmrText(context.select(log, "")).sp
     "Nobody JN89",
 ]);
 check("cbpmr text of no records", context.cbpmrText([]), "");
+check("station line without a place", context.cbpmrText([{ myGridSquare: "jn89xg24", stationGridSquare: "JN89DX" }]),
+      "---JN89XG---\nJN89DX");
 check("type letters", ["p", "M", "/h", "/", "Portable", "xyz"].map(t => context.typeMark(t)),
       ["/p", "/m", "/", "/", "/p", "xyz"]);
 

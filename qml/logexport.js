@@ -140,7 +140,7 @@ function joinParts(parts) {
 }
 
 // the values for the diary form, from the first record: own call sign, type, place, altitude, locator,
-// start date (d.m.yyyy) and time (HH:MM, local time) and band
+// start date (d.m.yyyy) and time (HH:MM, local time, minutes rounded down to 5 as the form offers them) and band
 function cbpmrHeader(records) {
     var header = { callSign: "", type: "", place: "", altitude: "", locator: "", date: "", time: "", band: "" };
     if (records.length === 0) {
@@ -155,14 +155,14 @@ function cbpmrHeader(records) {
     var date = recordDate(first);
     if (date !== null) {
         header.date = date.getDate() + "." + (date.getMonth() + 1) + "." + date.getFullYear();
-        header.time = pad(date.getHours()) + ":" + pad(date.getMinutes());
+        header.time = pad(date.getHours()) + ":" + pad(date.getMinutes() - date.getMinutes() % 5);
     }
     header.band = cbpmrBand(first.band);
     return header;
 }
 
-// one contact per line: "[HH:MM ]CALL [/p|/m|/ ][PLACE ]LOCATOR[; NOTE]";
-// a new own place or locator gets a line "---PLACE ALTITUDEm LOCATOR---" before its first contact
+// one contact per line: "[HH:MM ]CALL [/p|/m|/ ][PLACE ]LOCATOR[; NOTE]"; each own place, the first one too, starts
+// with a line "---PLACE ALTITUDEm LOCATOR---", so the text says where every contact was made from
 function cbpmrText(records) {
     var lines = [];
     var station = null;
@@ -170,7 +170,7 @@ function cbpmrText(records) {
         var record = records[i];
         var place = noSemicolon(record.myPlace);
         var locator = cbpmrLocator(record.myGridSquare);
-        if (station !== null && (station.place !== place || station.locator !== locator)) {
+        if (station === null || station.place !== place || station.locator !== locator) {
             var meters = altitude(record.myAltitude);
             var change = joinParts([place, meters !== "" ? meters + "m" : "", locator]);
             if (change !== "") {
