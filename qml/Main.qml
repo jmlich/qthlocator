@@ -141,7 +141,7 @@ MainView {
                 }
 
                 Label {
-                    text: i18n.tr('Contacted Station (callsign, grid square)')
+                    text: i18n.tr('Contacted station')
                 font.bold: true
                     anchors {
                         left: parent.left
@@ -153,7 +153,7 @@ MainView {
                 TextField {
                     id: targetEntry
                     width: parent.width / 2
-                    placeholderText: "Pepa Kuřim p Vartovna JN8.XG"
+                    placeholderText: "Pepa Kuřim p Vartovna JN89XG"
 
                     anchors {
                         left: parent.left
@@ -230,7 +230,7 @@ MainView {
                 }
 
                 Label {
-                    text: i18n.tr('Distance: %1, Bearing: %2').arg(
+                    text: i18n.tr('Distance: %1, bearing: %2').arg(
                         (map.currentPositionShow && map.targetRect.length > 0 && map.targetRect[0] != 0 && map.targetRect[1] != 0)
                         ? G.formatDistance(G.getDistanceTo(map.currentPositionLat, map.currentPositionLon, (map.targetRect[1] + map.targetRect[3]) / 2, (map.targetRect[0] + map.targetRect[2]) / 2), {distanceUnit: 'km'})
                         : '-').arg(
