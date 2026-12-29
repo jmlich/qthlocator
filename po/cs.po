@@ -185,3 +185,63 @@ msgstr "Lokátor"
 
 msgid "e.g. JN89XG"
 msgstr "např. JN89XG"
+
+#: ../qml/ExportPage.qml:41
+msgid "Copied: %1"
+msgstr "Zkopírováno: %1"
+
+#: ../qml/ExportPage.qml:55 ../qml/LogPage.qml:35
+msgid "Export"
+msgstr "Export"
+
+#: ../qml/ExportPage.qml:76
+msgid "Contacts"
+msgstr "Spojení"
+
+#: ../qml/ExportPage.qml:85
+msgid "All contacts (%1)"
+msgstr "Všechna spojení (%1)"
+
+#: ../qml/ExportPage.qml:97
+msgid "Diary form on cbpmr.cz"
+msgstr "Formulář deníku na cbpmr.cz"
+
+#: ../qml/ExportPage.qml:108
+msgid "Tap a value to copy it."
+msgstr "Klepnutím hodnotu zkopírujete."
+
+#: ../qml/ExportPage.qml:126
+msgid "Start date"
+msgstr "Datum začátku"
+
+#: ../qml/ExportPage.qml:127
+msgid "Start time"
+msgstr "Čas začátku"
+
+#: ../qml/ExportPage.qml:155
+msgid "Contacts, one per line"
+msgstr "Spojení, jedno na řádek"
+
+#: ../qml/ExportPage.qml:178
+msgid "Copy contacts"
+msgstr "Kopírovat spojení"
+
+#: ../qml/ExportPage.qml:191
+msgid "ADX file (ADIF in XML)"
+msgstr "Soubor ADX (ADIF v XML)"
+
+#: ../qml/ExportPage.qml:202
+msgid "Save and share ADX file"
+msgstr "Uložit a sdílet soubor ADX"
+
+#: ../qml/ExportPage.qml:208
+msgid "Cannot save %1"
+msgstr "Nelze uložit %1"
+
+#: ../qml/ExportPage.qml:211
+msgid "Saved to %1"
+msgstr "Uloženo do %1"
+
+#: ../qml/ExportPage.qml:243
+msgid "Share ADX file"
+msgstr "Sdílet soubor ADX"
