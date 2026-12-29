@@ -155,6 +155,9 @@ Rectangle {
     function pan(dx, dy) {
         map.offsetX -= dx;
         map.offsetY -= dy;
+        if ((Math.abs(map.offsetX) > pinchmap.tileSize) || (Math.abs(map.offsetY) > pinchmap.tileSize)) {
+            panEnd();
+        }
     }
 
     function panEnd() {
