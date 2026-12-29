@@ -171,6 +171,64 @@ MainView {
                     }
                 }
 
+                // the four parts of the entry; the part that the end of the text belongs to has a thick frame
+                Row {
+                    id: entryParts
+                    property var parsed: LogEntry.parse(targetEntry.text)
+                    spacing: units.gu(0.5)
+                    anchors {
+                        left: parent.left
+                        leftMargin: units.gu(2)
+                        right: parent.right
+                        rightMargin: units.gu(2)
+                    }
+
+                    Repeater {
+                        model: [
+                            { key: "callSign", field: "stationCallSign", title: i18n.tr("Call sign"), hint: i18n.tr("e.g. Pepa") },
+                            { key: "type", field: "stationLocation", title: i18n.tr("Type"), hint: "p, m, h" },
+                            { key: "place", field: "stationPlace", title: i18n.tr("Place"), hint: i18n.tr("e.g. Vartovna") },
+                            { key: "locator", field: "stationGridSquare", title: i18n.tr("Locator"), hint: i18n.tr("e.g. JN89XG") }
+                        ]
+
+                        Rectangle {
+                            property bool isCurrent: entryParts.parsed.current === modelData.key
+                                                     || (entryParts.parsed.current === "" && modelData.key === "callSign")
+                            property string value: entryParts.parsed[modelData.field]
+                            width: (entryParts.width - 3 * entryParts.spacing) / 4
+                            height: partColumn.height + units.gu(1)
+                            radius: units.gu(0.5)
+                            color: "transparent"
+                            border.width: isCurrent ? units.dp(3) : units.dp(1)
+                            border.color: isCurrent ? theme.palette.normal.focus : theme.palette.normal.base
+
+                            Column {
+                                id: partColumn
+                                anchors {
+                                    left: parent.left
+                                    right: parent.right
+                                    verticalCenter: parent.verticalCenter
+                                    margins: units.gu(0.5)
+                                }
+                                Label {
+                                    width: parent.width
+                                    text: modelData.title
+                                    textSize: Label.XSmall
+                                    font.bold: isCurrent
+                                    elide: Text.ElideRight
+                                }
+                                Label {
+                                    width: parent.width
+                                    text: value !== "" ? value : modelData.hint
+                                    color: value !== "" ? theme.palette.normal.baseText : theme.palette.normal.backgroundTertiaryText
+                                    textSize: Label.Small
+                                    elide: Text.ElideRight
+                                }
+                            }
+                        }
+                    }
+                }
+
                 Label {
                     text: i18n.tr('Distance: %1, Bearing: %2').arg(
                         (map.currentPositionShow && map.targetRect.length > 0 && map.targetRect[0] != 0 && map.targetRect[1] != 0)
