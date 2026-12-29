@@ -418,7 +418,7 @@ Rectangle {
             return;
         }
         if (currentPositionShow) {
-            var zoomBounds = [Math.min(lonLat[1], lonLat[3], currentPositionLat), Math.min(lonLat[0], lonLat[0], currentPositionLon), Math.max(lonLat[1], lonLat[3], currentPositionLat), Math.max(lonLat[0], lonLat[0], currentPositionLon)];
+            var zoomBounds = [Math.min(lonLat[1], lonLat[3], currentPositionLat), Math.min(lonLat[0], lonLat[2], currentPositionLon), Math.max(lonLat[1], lonLat[3], currentPositionLat), Math.max(lonLat[0], lonLat[2], currentPositionLon)];
             zoomToBounds(zoomBounds[0], zoomBounds[1], zoomBounds[2], zoomBounds[3]);
         } else {
             zoomToBounds(lonLat[1], lonLat[0], lonLat[3], lonLat[2]);
