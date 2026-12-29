@@ -23,6 +23,7 @@ import Lomiri.Components.Popups 1.3
 import QtQuick.Layouts 1.3
 //import QtQuick.Controls 2.2
 import "geom.js" as G
+import "placename.js" as PlaceName
 import com.github.jmlich.qthlocator 1.0
 
 
@@ -42,6 +43,75 @@ Page {
     property alias stationGridSquare: stationGridSquare.text;
     property alias stationLocation: stationLocation.text;
     property alias comment: comment.text;
+
+    property int lookupStep: -1 // index in PlaceName.steps while a lookup runs
+    property string lookupLocator: ""
+    property string lookupStatus: ""
+
+    // looks up a name for your locator on OpenStreetMap; runs only when the user taps the button
+    function startLookup() {
+        var locator = myGridSquare.text.trim().toUpperCase()
+        var cached = PlaceName.cachedName(locator)
+        if (cached !== null) {
+            finishLookup(cached)
+            return
+        }
+        lookupLocator = locator
+        lookupStep = 0
+        lookupStatus = i18n.tr("Looking up the name on openstreetmap.org…")
+        lookupTimer.interval = Math.max(1, PlaceName.waitTime(Date.now()))
+        lookupTimer.start()
+    }
+
+    function finishLookup(name) {
+        lookupStep = -1
+        if (name !== "") {
+            myPlace.text = name
+            lookupStatus = i18n.tr("Name from openstreetmap.org, © OpenStreetMap contributors")
+        } else {
+            lookupStatus = i18n.tr("No name found")
+        }
+    }
+
+    function sendLookupStep() {
+        var step = PlaceName.steps[lookupStep]
+        var corners = G.locatorToLatLon(lookupLocator) // [lon1, lat1, lon2, lat2]
+        var lat = (corners[1] + corners[3]) / 2
+        var lon = (corners[0] + corners[2]) / 2
+        var request = new XMLHttpRequest()
+        request.onreadystatechange = function() {
+            if (request.readyState !== XMLHttpRequest.DONE) {
+                return
+            }
+            if (request.status !== 200) {
+                lookupStep = -1
+                lookupStatus = i18n.tr("No connection to openstreetmap.org")
+                return
+            }
+            var name = ""
+            try {
+                name = PlaceName.stepName(step, JSON.parse(request.responseText), lat, lon)
+            } catch (e) {
+                console.log("Unexpected answer from " + PlaceName.server + ": " + e)
+            }
+            if (name !== "" || lookupStep + 1 >= PlaceName.steps.length) {
+                PlaceName.remember(lookupLocator, name)
+                finishLookup(name)
+                return
+            }
+            lookupStep++
+            lookupTimer.interval = Math.max(1, PlaceName.waitTime(Date.now()))
+            lookupTimer.start()
+        }
+        PlaceName.markRequest(Date.now())
+        request.open("GET", PlaceName.stepUrl(step, lat, lon))
+        request.send()
+    }
+
+    Timer {
+        id: lookupTimer
+        onTriggered: addToLogPage.sendLookupStep()
+    }
 
     header: PageHeader {
         id: pageHeader
@@ -150,10 +220,36 @@ Page {
             text: i18n.tr('Your place')
         }
 
-        TextField {
-            id: myPlace
-            text: (new Date(QthLocatorConfig.maxLogEntry).toDateString() === new Date(qsoDateTime.value).toDateString()) ? QthLocatorConfig.lastMyPlace : ''
-            placeholderText: i18n.tr("e.g. Mount Everest")
+        Row {
+            spacing: units.gu(1)
+
+            TextField {
+                id: myPlace
+                text: (new Date(QthLocatorConfig.maxLogEntry).toDateString() === new Date(qsoDateTime.value).toDateString()) ? QthLocatorConfig.lastMyPlace : ''
+                placeholderText: i18n.tr("e.g. Mount Everest")
+            }
+
+            // sends the centre of your locator square to openstreetmap.org
+            Button {
+                width: units.gu(5)
+                iconName: "find"
+                enabled: addToLogPage.lookupStep < 0 && /^[A-R]{2}[0-9]{2}[A-X]{2}([0-9]{2})?$/i.test(myGridSquare.text.trim())
+                onClicked: addToLogPage.startLookup()
+            }
+        }
+
+        Item {
+            visible: addToLogPage.lookupStatus !== ""
+            width: 1
+            height: 1
+        }
+
+        Label {
+            visible: addToLogPage.lookupStatus !== ""
+            text: addToLogPage.lookupStatus
+            textSize: Label.Small
+            wrapMode: Text.Wrap
+            width: myPlace.width + units.gu(6)
         }
 
         Label {

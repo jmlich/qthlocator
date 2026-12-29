@@ -10,6 +10,8 @@ jobs:
       run: node tests/logentry-test.js
     - name: log export
       run: node tests/logexport-test.js
+    - name: place name lookup
+      run: node tests/placename-test.js
   ubuntu-touch:
     strategy:
       fail-fast: false
