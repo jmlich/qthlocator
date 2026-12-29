@@ -5,9 +5,12 @@
         <file>Waypoint.qml</file>
         <file>AddToLogPage.qml</file>
         <file>LogPage.qml</file>
+        <file>ExportPage.qml</file>
 
         <file>geom.js</file>
         <file>logentry.js</file>
+        <file>logexport.js</file>
+        <file>placename.js</file>
 
         <file>images/target-indicator-cross-blue.png</file>
         <file>images/target-indicator-cross.png</file>

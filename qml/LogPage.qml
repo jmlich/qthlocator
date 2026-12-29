@@ -29,17 +29,15 @@ Page {
     header: PageHeader {
         id: pageHeader
         title: i18n.tr('Log')
-/*
         trailingActionBar.actions: [
             Action {
                 iconName: "document-save"
                 name: i18n.tr('Export')
                 onTriggered: {
-                    console.log("Export");
+                    pageStack.push(Qt.resolvedUrl('ExportPage.qml'));
                 }
             }
         ]
-*/
     }
 
     ListView {

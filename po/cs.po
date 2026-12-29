@@ -185,3 +185,99 @@ msgstr "Lokátor"
 
 msgid "e.g. JN89XG"
 msgstr "např. JN89XG"
+
+#: ../qml/ExportPage.qml:41
+msgid "Copied: %1"
+msgstr "Zkopírováno: %1"
+
+#: ../qml/ExportPage.qml:55 ../qml/LogPage.qml:35
+msgid "Export"
+msgstr "Export"
+
+#: ../qml/ExportPage.qml:76
+msgid "Contacts"
+msgstr "Spojení"
+
+#: ../qml/ExportPage.qml:85
+msgid "All contacts (%1)"
+msgstr "Všechna spojení (%1)"
+
+#: ../qml/ExportPage.qml:97
+msgid "Diary form on cbpmr.cz"
+msgstr "Formulář deníku na cbpmr.cz"
+
+#: ../qml/ExportPage.qml:126
+msgid "Start date"
+msgstr "Datum začátku"
+
+#: ../qml/ExportPage.qml:127
+msgid "Start time"
+msgstr "Čas začátku"
+
+#: ../qml/ExportPage.qml:155
+msgid "Contacts, one per line"
+msgstr "Spojení, jedno na řádek"
+
+#: ../qml/ExportPage.qml:178
+msgid "Copy contacts"
+msgstr "Kopírovat spojení"
+
+#: ../qml/ExportPage.qml:208
+msgid "Cannot save %1"
+msgstr "Nelze uložit %1"
+
+#: ../qml/ExportPage.qml:211
+msgid "Saved to %1"
+msgstr "Uloženo do %1"
+
+#: ../qml/AddToLogPage.qml:61
+msgid "Looking up the name on openstreetmap.org…"
+msgstr "Hledám název na openstreetmap.org…"
+
+#: ../qml/AddToLogPage.qml:70
+msgid "Name from openstreetmap.org, © OpenStreetMap contributors"
+msgstr "Název z openstreetmap.org, © přispěvatelé OpenStreetMap"
+
+#: ../qml/AddToLogPage.qml:72
+msgid "No name found"
+msgstr "Název nenalezen"
+
+#: ../qml/AddToLogPage.qml:88
+msgid "No connection to openstreetmap.org"
+msgstr "Nelze se spojit s openstreetmap.org"
+
+#: ../qml/ExportPage.qml:124
+msgid ""
+"Fill the top of the form with these values. Then copy the contacts and paste "
+"them into the contact list of the form."
+msgstr ""
+"Vyplňte horní část formuláře těmito hodnotami. Pak zkopírujte spojení a "
+"vložte je do seznamu spojení ve formuláři."
+
+#: ../qml/ExportPage.qml:193
+msgid "Open the cbpmr.cz form"
+msgstr "Otevřít formulář cbpmr.cz"
+
+#: ../qml/ExportPage.qml:204
+msgid "Files for logging programs"
+msgstr "Soubory pro deníkové programy"
+
+#: ../qml/ExportPage.qml:215
+msgid ""
+"ADIF text has no accents (Kuřim becomes Kurim). ADX is ADIF in XML and keeps "
+"them."
+msgstr ""
+"Text ADIF nemá diakritiku (z Kuřim bude Kurim). ADX je ADIF v XML a "
+"diakritiku zachová."
+
+#: ../qml/ExportPage.qml:227
+msgid "Share ADIF file (.adi)"
+msgstr "Sdílet soubor ADIF (.adi)"
+
+#: ../qml/ExportPage.qml:239
+msgid "Share ADX file (.adx)"
+msgstr "Sdílet soubor ADX (.adx)"
+
+#: ../qml/ExportPage.qml:271
+msgid "Share file"
+msgstr "Sdílet soubor"

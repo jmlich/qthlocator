@@ -70,6 +70,9 @@ public:
     QVariant value(const QString &key, const QVariant &def = QVariant()) const;
     void setValue(const QString &key, const QVariant &value);
 
+    // Writes text (UTF-8) to fileName in the app data folder; returns the file path, or "" on an error.
+    Q_INVOKABLE QString writeExportFile(const QString &fileName, const QString &text);
+
     STRING_OPTION(QStringLiteral("logModel"), logModel, setLogModel, QString("[]"))
     STRING_OPTION(QStringLiteral("lastBand"), lastBand, setLastBand, QString("PMR"))
     STRING_OPTION(QStringLiteral("lastMyCallSign"), lastMyCallSign, setLastMyCallSign, QString(""))
