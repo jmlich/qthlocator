@@ -1,4 +1,4 @@
 {
-    "policy_groups": [ "location", "networking" ],
+    "policy_groups": [ "content_exchange_source", "location", "networking" ],
     "policy_version": "@APPARMOR_POLICY@"
 }

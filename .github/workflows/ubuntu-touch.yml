@@ -8,6 +8,8 @@ jobs:
       uses: actions/checkout@v4
     - name: quick entry parser
       run: node tests/logentry-test.js
+    - name: log export
+      run: node tests/logexport-test.js
   ubuntu-touch:
     strategy:
       fail-fast: false
