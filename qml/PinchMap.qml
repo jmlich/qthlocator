@@ -1,12 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import QtQuick 2.9
+import QtQml 2.12
 //import "functions.js" as F
 import "geom.js" as G
 
 Rectangle {
     id: pinchmap
     property bool mapTileVisible: true
+
+    // debug lines of every update and paint; on with QT_LOGGING_RULES="qthlocator.paint.debug=true"
+    LoggingCategory {
+        id: paintLog
+        name: "qthlocator.paint"
+        defaultLogLevel: LoggingCategory.Warning
+    }
     property bool mapAirspaceVisible: false
 
     property real zoomLevel: 7
@@ -155,6 +163,9 @@ Rectangle {
     function pan(dx, dy) {
         map.offsetX -= dx;
         map.offsetY -= dy;
+        if ((Math.abs(map.offsetX) > pinchmap.tileSize) || (Math.abs(map.offsetY) > pinchmap.tileSize)) {
+            panEnd();
+        }
     }
 
     function panEnd() {
@@ -210,7 +221,7 @@ Rectangle {
         var start = getCoordFromScreenpoint(0, 0);
         var end = getCoordFromScreenpoint(pinchmap.width, pinchmap.height);
         canvas.requestPaint();
-        console.debug("Update requested.");
+        console.debug(paintLog, "Update requested.");
     }
 
     function requestUpdateDetails() {
@@ -312,16 +323,15 @@ Rectangle {
     }
 
     function tileUrl(tx, ty) {
-        var imageUrl = tileUrlMultiple(tx, ty, url, true)
-        for (var i = 0; i < imageCache.length; i++) {
-            if (imageCache[i].cacheUrl === imageUrl) {
-                // console.log("Cache hit:", imageUrl)
-                imageCache[i].lastHit = new Date();
-                return imageCache[i].source
-            }
+        var imageUrl = String(tileUrlMultiple(tx, ty, url, true))
+        var cachedImage = imageCache[imageUrl]
+        if (cachedImage !== undefined) {
+            // console.log("Cache hit:", imageUrl)
+            cachedImage.lastHit = new Date();
+            return cachedImage.source
         }
 
-        // console.log("cache miss ("+imageCache.length+"): " + imageUrl )
+        // console.log("cache miss: " + imageUrl)
         var newImage = Qt.createQmlObject(
             'import QtQuick 2.7;
                 Image {
@@ -330,35 +340,36 @@ Rectangle {
                     visible: false;
                     source: "' + imageUrl + '"
                 }', parent, "dynamicImage")
-        imageCache.push(newImage)
+        imageCache[imageUrl] = newImage
         return newImage.source;
     }
 
     function cleanCache(force = false) {
+        var cachedUrls = Object.keys(imageCache)
         if (force) {
-            for (var i = 0; i < imageCache.length; i++) {
-                    imageCache[i].destroy();
-
+            for (var i = 0; i < cachedUrls.length; i++) {
+                imageCache[cachedUrls[i]].destroy();
             }
-            imageCache = [];
+            imageCache = {};
             return;
         }
-        if (imageCache.length < 50) {
+        if (cachedUrls.length < 50) {
             return;
         }
         var someTimeAgo = new Date().getTime() - 60000;
 
-        for (var i = 0; i < imageCache.length; i++) {
-            if (imageCache[i].lastHit.getTime() < someTimeAgo) {
-                // console.log("Removing stale cache item: " + imageCache[i].cacheUrl);
-                imageCache[i].destroy();
-                imageCache.splice(i, 1);
+        for (var i = 0; i < cachedUrls.length; i++) {
+            var cachedImage = imageCache[cachedUrls[i]]
+            if (cachedImage.lastHit.getTime() < someTimeAgo) {
+                // console.log("Removing stale cache item: " + cachedUrls[i]);
+                cachedImage.destroy();
+                delete imageCache[cachedUrls[i]];
             }
         }
-        console.log("after cleanup imageCache.length: " + imageCache.length)
+        console.log("after cleanup imageCache size: " + Object.keys(imageCache).length)
     }
 
-    property var imageCache: []
+    property var imageCache: ({})
 
     function tileUrlMultiple(tx, ty, baseUrl, first) {
         if ((baseUrl === undefined) || (baseUrl === "")) {
@@ -407,7 +418,7 @@ Rectangle {
             return;
         }
         if (currentPositionShow) {
-            var zoomBounds = [Math.min(lonLat[1], lonLat[3], currentPositionLat), Math.min(lonLat[0], lonLat[0], currentPositionLon), Math.max(lonLat[1], lonLat[3], currentPositionLat), Math.max(lonLat[0], lonLat[0], currentPositionLon)];
+            var zoomBounds = [Math.min(lonLat[1], lonLat[3], currentPositionLat), Math.min(lonLat[0], lonLat[2], currentPositionLon), Math.max(lonLat[1], lonLat[3], currentPositionLat), Math.max(lonLat[0], lonLat[2], currentPositionLon)];
             zoomToBounds(zoomBounds[0], zoomBounds[1], zoomBounds[2], zoomBounds[3]);
         } else {
             zoomToBounds(lonLat[1], lonLat[0], lonLat[3], lonLat[2]);
@@ -506,10 +517,10 @@ Rectangle {
         y: map.y
         width: map.width
         height: map.height
-        renderStrategy: Canvas.Cooperative
+        renderStrategy: Canvas.Immediate
 
         onPaint: {
-            console.time("canvas-onPaint");
+            var paintStart = Date.now();
             var ctx = canvas.getContext("2d");
             ctx.save();
             ctx.lineCap = "butt";
@@ -525,7 +536,7 @@ Rectangle {
                 ctx.beginPath();
                 ctx.strokeRect(first[0], first[1], second[0] - first[0], second[1] - first[1]);
             }
-            console.timeEnd("canvas-onPaint");
+            console.debug(paintLog, "canvas-onPaint: " + (Date.now() - paintStart) + "ms");
         }
     }
 
@@ -565,8 +576,8 @@ Rectangle {
 
             property bool __isPanning: false
             property bool __isDragingPoint: false
-            property int __lastX: -1
-            property int __lastY: -1
+            property real __lastX: -1
+            property real __lastY: -1
             property int __firstX: -1
             property int __firstY: -1
             property int maxClickDistance: 100
@@ -617,11 +628,11 @@ Rectangle {
                     return;
                 }
                 if (__isPanning) {
-                    var dx = mouse.x - __lastX;
-                    var dy = mouse.y - __lastY;
+                    var dx = Math.round(mouse.x - __lastX);
+                    var dy = Math.round(mouse.y - __lastY);
                     pan(-dx, -dy);
-                    __lastX = mouse.x;
-                    __lastY = mouse.y;
+                    __lastX += dx;
+                    __lastY += dy;
                     /*
                     once the pan threshold is reached, additional checking is unnecessary
                     for the press duration as nothing sets __wasClick back to true
