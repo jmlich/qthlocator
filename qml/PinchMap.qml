@@ -568,8 +568,8 @@ Rectangle {
 
             property bool __isPanning: false
             property bool __isDragingPoint: false
-            property int __lastX: -1
-            property int __lastY: -1
+            property real __lastX: -1
+            property real __lastY: -1
             property int __firstX: -1
             property int __firstY: -1
             property int maxClickDistance: 100
@@ -620,11 +620,11 @@ Rectangle {
                     return;
                 }
                 if (__isPanning) {
-                    var dx = mouse.x - __lastX;
-                    var dy = mouse.y - __lastY;
+                    var dx = Math.round(mouse.x - __lastX);
+                    var dy = Math.round(mouse.y - __lastY);
                     pan(-dx, -dy);
-                    __lastX = mouse.x;
-                    __lastY = mouse.y;
+                    __lastX += dx;
+                    __lastY += dy;
                     /*
                     once the pan threshold is reached, additional checking is unnecessary
                     for the press duration as nothing sets __wasClick back to true
