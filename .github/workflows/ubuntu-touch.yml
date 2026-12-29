@@ -1,6 +1,13 @@
 name: "Build for Ubuntu Touch"
 on: [push,pull_request]
 jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    - name: quick entry parser
+      run: node tests/logentry-test.js
   ubuntu-touch:
     strategy:
       fail-fast: false

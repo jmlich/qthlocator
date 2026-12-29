@@ -45,7 +45,7 @@ Page {
 
     header: PageHeader {
         id: pageHeader
-        title: i18n.tr('Transmission detail')
+        title: i18n.tr('Contact details')
     }
 
     Grid {
@@ -58,7 +58,7 @@ Page {
         anchors.margins: units.gu(1)
 
         Label {
-            text: i18n.tr('Date and Time')
+            text: i18n.tr('Date and time')
         }
 
         Component {
@@ -124,7 +124,7 @@ Page {
         TextField {
             id: band
             text: QthLocatorConfig.lastBand
-            placeholderText: i18n.tr("e.g. PMR/UHF")
+            placeholderText: i18n.tr("e.g. PMR or UHF")
         }
 
         Label {
@@ -137,13 +137,13 @@ Page {
         }
 
         Label {
-            text: i18n.tr('Your type')
+            text: i18n.tr('Your station type')
         }
 
         TextField {
             id: myLocation
             text: QthLocatorConfig.lastMyLocation
-            placeholderText: i18n.tr("e.g. home/mobile/portable")
+            placeholderText: i18n.tr("home, mobile, or portable")
         }
 
         Label {
@@ -192,7 +192,7 @@ Page {
 
         TextField {
             id: stationLocation
-            placeholderText: i18n.tr("e.g. home/mobile/portable")
+            placeholderText: i18n.tr("home, mobile, or portable")
         }
 
         Label {
@@ -206,7 +206,7 @@ Page {
 
 
         Label {
-            text: i18n.tr('Station Locator')
+            text: i18n.tr('Station locator')
         }
 
         TextField {

@@ -22,11 +22,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: ../qml/AddToLogPage.qml:48
-msgid "Transmission detail"
+msgid "Contact details"
 msgstr "Uitzendgegevens"
 
 #: ../qml/AddToLogPage.qml:61
-msgid "Date and Time"
+msgid "Date and time"
 msgstr "Datum en tijd"
 
 #: ../qml/AddToLogPage.qml:68
@@ -42,7 +42,7 @@ msgid "Band"
 msgstr "Band"
 
 #: ../qml/AddToLogPage.qml:127
-msgid "e.g. PMR/UHF"
+msgid "e.g. PMR or UHF"
 msgstr "bijv. PMR of UHF"
 
 #: ../qml/AddToLogPage.qml:131
@@ -50,11 +50,11 @@ msgid "Your call sign"
 msgstr "Mijn bijnaam"
 
 #: ../qml/AddToLogPage.qml:140
-msgid "Your type"
-msgstr "Mijn type"
+msgid "Your station type"
+msgstr "Mijn stationstype"
 
-#: ../qml/AddToLogPage.qml:146 ../qml/AddToLogPage.qml:195
-msgid "e.g. home/mobile/portable"
+#: ../qml/AddToLogPage.qml:146 ../qml/AddToLogPage.qml:196
+msgid "home, mobile, or portable"
 msgstr "bijv. thuis, mobiel of draagbaar"
 
 #: ../qml/AddToLogPage.qml:150
@@ -77,7 +77,7 @@ msgstr "in meters"
 msgid "Your locator"
 msgstr "Mijn locatiedienst"
 
-#: ../qml/AddToLogPage.qml:175 ../qml/AddToLogPage.qml:216
+#: ../qml/AddToLogPage.qml:175 ../qml/AddToLogPage.qml:217
 msgid "e.g. JN89GE"
 msgstr "bijv. JN89GE"
 
@@ -89,23 +89,23 @@ msgstr "Stationsnaam"
 msgid "Station type"
 msgstr "Stationstype"
 
-#: ../qml/AddToLogPage.qml:199
+#: ../qml/AddToLogPage.qml:200
 msgid "Station place"
 msgstr "Stationslocatie"
 
-#: ../qml/AddToLogPage.qml:204
+#: ../qml/AddToLogPage.qml:205
 msgid "e.g. Mont Blanc"
 msgstr "bijv. Mont Blanc"
 
-#: ../qml/AddToLogPage.qml:209
-msgid "Station Locator"
+#: ../qml/AddToLogPage.qml:210
+msgid "Station locator"
 msgstr "Stationslocatiedienst"
 
-#: ../qml/AddToLogPage.qml:221
+#: ../qml/AddToLogPage.qml:222
 msgid "Comment"
 msgstr "Opmerking"
 
-#: ../qml/AddToLogPage.qml:229
+#: ../qml/AddToLogPage.qml:230
 msgid "Save"
 msgstr "Opslaan"
 
@@ -134,33 +134,33 @@ msgid "QTH: <b>%1</b>%2"
 msgstr "QTH: <b>%1</b>%2"
 
 #: ../qml/Main.qml:144
-msgid "Contacted Station (callsign, grid square)"
-msgstr "Gecontacteerd station (roepletters)"
+msgid "Contacted station"
+msgstr "Gecontacteerd station"
 
 #: ../qml/Main.qml:175
-msgid "Distance: %1, Bearing: %2"
-msgstr "Afstand: %1 - Reikwijdte: %2"
+msgid "Distance: %1, bearing: %2"
+msgstr "Afstand: %1, richting: %2"
 
 #: ../qml/Main.qml:193
 msgid "Add to log"
 msgstr "Noteren in logboek"
 
-#: ../qml/PinchMap.qml:386
+#: ../qml/PinchMap.qml:336
 msgid "Ready"
 msgstr "Gereed"
 
-#: ../qml/PinchMap.qml:389
+#: ../qml/PinchMap.qml:339
 msgid "Not set"
 msgstr "Niet-ingesteld"
 
-#: ../qml/PinchMap.qml:392
+#: ../qml/PinchMap.qml:342
 msgid "Error"
 msgstr "Foutmelding"
 
-#: ../qml/PinchMap.qml:395
-msgid "Loading ..."
+#: ../qml/PinchMap.qml:345
+msgid "Loading…"
 msgstr "Bezig met laden…"
 
-#: ../qml/PinchMap.qml:398
+#: ../qml/PinchMap.qml:348
 msgid "Unknown error"
 msgstr "Onbekende fout"

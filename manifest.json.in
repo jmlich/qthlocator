@@ -1,6 +1,6 @@
 {
     "name": "com.github.jmlich.qthlocator",
-    "description": "Application which calculates Maidenhead locator system geocode",
+    "description": "Shows your Maidenhead locator and keeps a log of contacts",
     "architecture": "@CLICK_ARCH@",
     "title": "QTH Locator",
     "hooks": {

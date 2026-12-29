@@ -22,11 +22,11 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n <= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
 
 #: ../qml/AddToLogPage.qml:48
-msgid "Transmission detail"
+msgid "Contact details"
 msgstr "Detaily spojení"
 
 #: ../qml/AddToLogPage.qml:61
-msgid "Date and Time"
+msgid "Date and time"
 msgstr "Datum a čas"
 
 #: ../qml/AddToLogPage.qml:68
@@ -42,7 +42,7 @@ msgid "Band"
 msgstr "Pásmo"
 
 #: ../qml/AddToLogPage.qml:127
-msgid "e.g. PMR/UHF"
+msgid "e.g. PMR or UHF"
 msgstr "např PMR/UHF"
 
 #: ../qml/AddToLogPage.qml:131
@@ -50,12 +50,12 @@ msgid "Your call sign"
 msgstr "Váš volací znak"
 
 #: ../qml/AddToLogPage.qml:140
-msgid "Your type"
-msgstr "Váš typ"
+msgid "Your station type"
+msgstr "Typ vaší stanice"
 
-#: ../qml/AddToLogPage.qml:146 ../qml/AddToLogPage.qml:195
-msgid "e.g. home/mobile/portable"
-msgstr "např.: home/mobile/portejbl"
+#: ../qml/AddToLogPage.qml:146 ../qml/AddToLogPage.qml:196
+msgid "home, mobile, or portable"
+msgstr "home, mobile nebo portable"
 
 #: ../qml/AddToLogPage.qml:150
 msgid "Your place"
@@ -77,7 +77,7 @@ msgstr "v metrech"
 msgid "Your locator"
 msgstr "Váš lokátor"
 
-#: ../qml/AddToLogPage.qml:175 ../qml/AddToLogPage.qml:216
+#: ../qml/AddToLogPage.qml:175 ../qml/AddToLogPage.qml:217
 msgid "e.g. JN89GE"
 msgstr "např.: JN89GE"
 
@@ -89,23 +89,23 @@ msgstr "Volací znak stanice"
 msgid "Station type"
 msgstr "Typ stanice"
 
-#: ../qml/AddToLogPage.qml:199
+#: ../qml/AddToLogPage.qml:200
 msgid "Station place"
 msgstr "Místo stanice"
 
-#: ../qml/AddToLogPage.qml:204
+#: ../qml/AddToLogPage.qml:205
 msgid "e.g. Mont Blanc"
 msgstr "např. Mont Blanc"
 
-#: ../qml/AddToLogPage.qml:209
-msgid "Station Locator"
+#: ../qml/AddToLogPage.qml:210
+msgid "Station locator"
 msgstr "Lokátor stanice"
 
-#: ../qml/AddToLogPage.qml:221
+#: ../qml/AddToLogPage.qml:222
 msgid "Comment"
 msgstr "Poznámka"
 
-#: ../qml/AddToLogPage.qml:229
+#: ../qml/AddToLogPage.qml:230
 msgid "Save"
 msgstr "Uložit"
 
@@ -131,36 +131,57 @@ msgstr "Zeměpisná délka: %1"
 
 #: ../qml/Main.qml:134
 msgid "QTH: <b>%1</b>%2"
-msgstr "QTHL <b>%1</b>%2"
+msgstr "QTH: <b>%1</b>%2"
 
 #: ../qml/Main.qml:144
-msgid "Contacted Station (callsign, grid square)"
-msgstr "Připojená stanice (volačka, lokátor)"
+msgid "Contacted station"
+msgstr "Protistanice"
 
 #: ../qml/Main.qml:175
-msgid "Distance: %1, Bearing: %2"
-msgstr "Vzdálenost: %1, Směr: %2"
+msgid "Distance: %1, bearing: %2"
+msgstr "Vzdálenost: %1, směr: %2"
 
 #: ../qml/Main.qml:193
 msgid "Add to log"
 msgstr "Přidat do deníku"
 
-#: ../qml/PinchMap.qml:386
+#: ../qml/PinchMap.qml:336
 msgid "Ready"
 msgstr "Připraveno"
 
-#: ../qml/PinchMap.qml:389
+#: ../qml/PinchMap.qml:339
 msgid "Not set"
 msgstr "Není nastaveno"
 
-#: ../qml/PinchMap.qml:392
+#: ../qml/PinchMap.qml:342
 msgid "Error"
 msgstr "Chyba"
 
-#: ../qml/PinchMap.qml:395
-msgid "Loading ..."
+#: ../qml/PinchMap.qml:345
+msgid "Loading…"
 msgstr "Načítá se ..."
 
-#: ../qml/PinchMap.qml:398
+#: ../qml/PinchMap.qml:348
 msgid "Unknown error"
 msgstr "Neznámá chyba"
+
+msgid "Call sign"
+msgstr "Volací znak"
+
+msgid "e.g. Pepa"
+msgstr "např. Pepa"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Place"
+msgstr "Místo"
+
+msgid "e.g. Vartovna"
+msgstr "např. Vartovna"
+
+msgid "Locator"
+msgstr "Lokátor"
+
+msgid "e.g. JN89XG"
+msgstr "např. JN89XG"

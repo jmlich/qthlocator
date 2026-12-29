@@ -22,6 +22,7 @@ import Lomiri.Components 1.3
 import QtQuick.Layouts 1.3
 import Qt.labs.settings 1.0
 import "geom.js" as G
+import "logentry.js" as LogEntry
 import QtPositioning 5.12
 import com.github.jmlich.qthlocator 1.0
 
@@ -63,7 +64,6 @@ MainView {
 
 
     Component.onCompleted: {
-        test_parse_variable_log_entry();
         logModel.load()
     }
 
@@ -141,7 +141,7 @@ MainView {
                 }
 
                 Label {
-                    text: i18n.tr('Contacted Station (callsign, grid square)')
+                    text: i18n.tr('Contacted station')
                 font.bold: true
                     anchors {
                         left: parent.left
@@ -153,7 +153,7 @@ MainView {
                 TextField {
                     id: targetEntry
                     width: parent.width / 2
-                    placeholderText: "Pepa Kuřim p Vartovna JN8.XG"
+                    placeholderText: "Pepa Kuřim p Vartovna JN89XG"
 
                     anchors {
                         left: parent.left
@@ -171,8 +171,66 @@ MainView {
                     }
                 }
 
+                // the four parts of the entry; the part that the end of the text belongs to has a thick frame
+                Row {
+                    id: entryParts
+                    property var parsed: LogEntry.parse(targetEntry.text)
+                    spacing: units.gu(0.5)
+                    anchors {
+                        left: parent.left
+                        leftMargin: units.gu(2)
+                        right: parent.right
+                        rightMargin: units.gu(2)
+                    }
+
+                    Repeater {
+                        model: [
+                            { key: "callSign", field: "stationCallSign", title: i18n.tr("Call sign"), hint: i18n.tr("e.g. Pepa") },
+                            { key: "type", field: "stationLocation", title: i18n.tr("Type"), hint: "p, m, h" },
+                            { key: "place", field: "stationPlace", title: i18n.tr("Place"), hint: i18n.tr("e.g. Vartovna") },
+                            { key: "locator", field: "stationGridSquare", title: i18n.tr("Locator"), hint: i18n.tr("e.g. JN89XG") }
+                        ]
+
+                        Rectangle {
+                            property bool isCurrent: entryParts.parsed.current === modelData.key
+                                                     || (entryParts.parsed.current === "" && modelData.key === "callSign")
+                            property string value: entryParts.parsed[modelData.field]
+                            width: (entryParts.width - 3 * entryParts.spacing) / 4
+                            height: partColumn.height + units.gu(1)
+                            radius: units.gu(0.5)
+                            color: "transparent"
+                            border.width: isCurrent ? units.dp(3) : units.dp(1)
+                            border.color: isCurrent ? theme.palette.normal.focus : theme.palette.normal.base
+
+                            Column {
+                                id: partColumn
+                                anchors {
+                                    left: parent.left
+                                    right: parent.right
+                                    verticalCenter: parent.verticalCenter
+                                    margins: units.gu(0.5)
+                                }
+                                Label {
+                                    width: parent.width
+                                    text: modelData.title
+                                    textSize: Label.XSmall
+                                    font.bold: isCurrent
+                                    elide: Text.ElideRight
+                                }
+                                Label {
+                                    width: parent.width
+                                    text: value !== "" ? value : modelData.hint
+                                    color: value !== "" ? theme.palette.normal.baseText : theme.palette.normal.backgroundTertiaryText
+                                    textSize: Label.Small
+                                    elide: Text.ElideRight
+                                }
+                            }
+                        }
+                    }
+                }
+
                 Label {
-                    text: i18n.tr('Distance: %1, Bearing: %2').arg(
+                    text: i18n.tr('Distance: %1, bearing: %2').arg(
                         (map.currentPositionShow && map.targetRect.length > 0 && map.targetRect[0] != 0 && map.targetRect[1] != 0)
                         ? G.formatDistance(G.getDistanceTo(map.currentPositionLat, map.currentPositionLon, (map.targetRect[1] + map.targetRect[3]) / 2, (map.targetRect[0] + map.targetRect[2]) / 2), {distanceUnit: 'km'})
                         : '-').arg(
@@ -193,7 +251,8 @@ MainView {
                     text: i18n.tr('Add to log')
                     enabled: (targetEntry.text !== '') && (map.currentPositionShow)
                     onClicked: {
-                        var parsed = parse_variable_log_entry(targetEntry.text)
+                        var parsed = LogEntry.parse(targetEntry.text)
+                        delete parsed.current
                         var record = {
                             qsoDateTime: new Date(),
                             myGridSquare: gpsLocator.gpsLocatorValue,
@@ -245,64 +304,4 @@ MainView {
             }
         }
     }
-
-
-    function parse_variable_log_entry(input) {
-        var mod = input.replace(/\s([pPhHmM])\s/g, ' /$1 ');
-        // Regular expression to match the modified message with optional parts
-        var regex = /^([a-zA-Z0-9\s]+?)\s(\/[pPhHmM])?\s?([a-zA-Z\s]+)?([a-zA-Z]{2}\d{2}[a-zA-Z]{2})$/;
-        var result = regex.exec(mod);
-
-        if (result) {
-
-            var callSign = (result[1] || '').replace(/^\b\w+\b/g, function(word) {
-                    return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-            }).trim();
-            var location = (result[3] || '').replace(/\b\w+\b/g, function(word) { // mont blanc is tranformed to Mont Blanc
-                    return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-            }).trim();
-
-            var place = '';
-            if (result[2] == '/p' || result[2] == '/P') {
-                place = 'portable';
-            } else if (result[2] == '/h' || result[2] == '/h') {
-                place = 'home';
-            } else if (result[2] == '/m' || result[2] == '/M') {
-                place = 'mobile';
-            }
-
-            var dict = {
-                stationCallSign: callSign,
-                stationPlace: place, // portable | mobile | home
-                stationLocation: location,
-                stationGridSquare: (result[4] || '').toUpperCase(), // e.g. JN89GE
-            }
-        } else {
-            var dict = {
-                stationGridSquare: input,
-            }
-        }
-
-
-        return dict;
-    }
-
-function test_parse_variable_log_entry() {
-
-    var inputs = [
-        "pepa klobouky m holy vrch jn99bb",
-        "pepa kurim p rozhledna vartovna jn89xg",
-        "pepa kurim p vartovna jn89xg",
-        "pepa p vartovna jn89xg",
-        "pepa kurim p jn89xg",
-        "pepa kurim jn89xg",
-        "pepa jn89xg",
-        "jn89xg",
-    ]
-
-    for (var i = 0; i < inputs.length; i++) {
-        console.log ("inputs[" + i + "] = '" + inputs[i] + "' " + JSON.stringify(parse_variable_log_entry(inputs[i]), 0, 2))
-    }
-}
-
 }

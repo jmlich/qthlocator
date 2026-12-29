@@ -390,9 +390,9 @@ Rectangle {
         //% "Error"
         case Image.Error:
             return i18n.tr("Error");
-        //% "Loading ..."
+        //% "Loading…"
         case Image.Loading:
-            return i18n.tr("Loading ...");
+            return i18n.tr("Loading…");
         //% "Unknown error"
         default:
             return i18n.tr("Unknown error");

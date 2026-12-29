@@ -7,6 +7,7 @@
         <file>LogPage.qml</file>
 
         <file>geom.js</file>
+        <file>logentry.js</file>
 
         <file>images/target-indicator-cross-blue.png</file>
         <file>images/target-indicator-cross.png</file>
