@@ -22,6 +22,7 @@ import Lomiri.Components 1.3
 import QtQuick.Layouts 1.3
 import Qt.labs.settings 1.0
 import "geom.js" as G
+import "logentry.js" as LogEntry
 import QtPositioning 5.12
 import com.github.jmlich.qthlocator 1.0
 
@@ -63,7 +64,6 @@ MainView {
 
 
     Component.onCompleted: {
-        test_parse_variable_log_entry();
         logModel.load()
     }
 
@@ -193,7 +193,8 @@ MainView {
                     text: i18n.tr('Add to log')
                     enabled: (targetEntry.text !== '') && (map.currentPositionShow)
                     onClicked: {
-                        var parsed = parse_variable_log_entry(targetEntry.text)
+                        var parsed = LogEntry.parse(targetEntry.text)
+                        delete parsed.current
                         var record = {
                             qsoDateTime: new Date(),
                             myGridSquare: gpsLocator.gpsLocatorValue,
@@ -245,64 +246,4 @@ MainView {
             }
         }
     }
-
-
-    function parse_variable_log_entry(input) {
-        var mod = input.replace(/\s([pPhHmM])\s/g, ' /$1 ');
-        // Regular expression to match the modified message with optional parts
-        var regex = /^([a-zA-Z0-9\s]+?)\s(\/[pPhHmM])?\s?([a-zA-Z\s]+)?([a-zA-Z]{2}\d{2}[a-zA-Z]{2})$/;
-        var result = regex.exec(mod);
-
-        if (result) {
-
-            var callSign = (result[1] || '').replace(/^\b\w+\b/g, function(word) {
-                    return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-            }).trim();
-            var location = (result[3] || '').replace(/\b\w+\b/g, function(word) { // mont blanc is tranformed to Mont Blanc
-                    return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-            }).trim();
-
-            var place = '';
-            if (result[2] == '/p' || result[2] == '/P') {
-                place = 'portable';
-            } else if (result[2] == '/h' || result[2] == '/h') {
-                place = 'home';
-            } else if (result[2] == '/m' || result[2] == '/M') {
-                place = 'mobile';
-            }
-
-            var dict = {
-                stationCallSign: callSign,
-                stationPlace: place, // portable | mobile | home
-                stationLocation: location,
-                stationGridSquare: (result[4] || '').toUpperCase(), // e.g. JN89GE
-            }
-        } else {
-            var dict = {
-                stationGridSquare: input,
-            }
-        }
-
-
-        return dict;
-    }
-
-function test_parse_variable_log_entry() {
-
-    var inputs = [
-        "pepa klobouky m holy vrch jn99bb",
-        "pepa kurim p rozhledna vartovna jn89xg",
-        "pepa kurim p vartovna jn89xg",
-        "pepa p vartovna jn89xg",
-        "pepa kurim p jn89xg",
-        "pepa kurim jn89xg",
-        "pepa jn89xg",
-        "jn89xg",
-    ]
-
-    for (var i = 0; i < inputs.length; i++) {
-        console.log ("inputs[" + i + "] = '" + inputs[i] + "' " + JSON.stringify(parse_variable_log_entry(inputs[i]), 0, 2))
-    }
-}
-
 }
