@@ -2,7 +2,8 @@
 
 .pragma library
 
-// Log export: the contact list for the diary form of cbpmr.cz/deniky and an ADX file (ADIF 3.1.5 in XML).
+// Log export: the contact list for the diary form of cbpmr.cz/deniky, an ADI file (ADIF 3.1.5 text, ASCII) and
+// an ADX file (ADIF 3.1.5 in XML, UTF-8).
 // A record is an object of the log model (see AddToLogPage.qml). Any field may be missing.
 
 var locatorRegex = /^[A-Ra-r]{2}\d{2}([A-Xa-x]{2}(\d{2})?)?$/;
@@ -227,27 +228,6 @@ function xmlEscape(value) {
                 .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 }
 
-function adxField(lines, name, value) {
-    if (value !== "") {
-        lines.push("<" + name + ">" + xmlEscape(value) + "</" + name + ">");
-    }
-}
-
-// a field of this app, for values that ADIF has no field for
-function adxAppField(lines, name, value) {
-    if (value !== "") {
-        lines.push("<APP PROGRAMID=\"QTHLocator\" FIELDNAME=\"" + name + "\" TYPE=\"I\">" + xmlEscape(value) + "</APP>");
-    }
-}
-
-// a String field (ASCII) plus its _INTL field when the value has other characters
-function adxTextField(lines, name, intlName, value) {
-    adxField(lines, name, ascii(value));
-    if (!isAscii(value)) {
-        adxField(lines, intlName, value);
-    }
-}
-
 function adxLocator(value) {
     var locator = text(value);
     return locatorRegex.test(locator) ? locator.toUpperCase() : "";
@@ -259,6 +239,54 @@ function utcDate(date) {
 
 function utcTime(date) {
     return pad(date.getUTCHours()) + pad(date.getUTCMinutes()) + pad(date.getUTCSeconds());
+}
+
+// the ADIF fields of a record: { name, value, app (a field of this app), intl (the value may have any character,
+// only in ADX) }; empty values are left out
+function adifFields(record) {
+    var fields = [];
+    function add(name, value, app, intl) {
+        if (value !== "") {
+            fields.push({ name: name, value: value, app: app === true, intl: intl === true });
+        }
+    }
+    // a String field (ASCII) plus its _INTL field when the value has other characters
+    function addText(name, intlName, value, app) {
+        add(name, ascii(value), false);
+        if (!isAscii(value)) {
+            add(intlName, value, app, true);
+        }
+    }
+
+    var date = recordDate(record);
+    if (date !== null) {
+        add("QSO_DATE", utcDate(date));
+        add("TIME_ON", utcTime(date));
+    }
+    addText("CALL", "CALL_INTL", text(record.stationCallSign), true);
+    add("GRIDSQUARE", adxLocator(record.stationGridSquare));
+    addText("QTH", "QTH_INTL", text(record.stationPlace));
+    add("STATION_TYPE", text(record.stationLocation), true);
+
+    // PMR 446 is FM in the 70cm band; the exact channel is not known
+    var band = text(record.band);
+    if (band.toUpperCase() === "PMR") {
+        add("BAND", "70cm");
+        add("MODE", "FM");
+        add("BAND", band, true);
+    } else if (adifBands.indexOf(band.toLowerCase()) >= 0) {
+        add("BAND", band.toLowerCase());
+    } else {
+        add("BAND", band, true);
+    }
+
+    addText("STATION_CALLSIGN", "STATION_CALLSIGN_INTL", text(record.myCallSign), true);
+    add("MY_GRIDSQUARE", adxLocator(record.myGridSquare));
+    add("MY_ALTITUDE", altitude(record.myAltitude));
+    addText("MY_CITY", "MY_CITY_INTL", text(record.myPlace));
+    add("MY_STATION_TYPE", text(record.myLocation), true);
+    addText("COMMENT", "COMMENT_INTL", text(record.comment));
+    return fields;
 }
 
 // ADX file (ADIF 3.1.5 in XML, UTF-8); "now" is the time of the export
@@ -274,48 +302,68 @@ function adx(records, now) {
         "<RECORDS>"
     ];
     for (var i = 0; i < records.length; i++) {
-        var record = records[i];
         lines.push("<RECORD>");
-        var date = recordDate(record);
-        if (date !== null) {
-            adxField(lines, "QSO_DATE", utcDate(date));
-            adxField(lines, "TIME_ON", utcTime(date));
+        var fields = adifFields(records[i]);
+        for (var j = 0; j < fields.length; j++) {
+            var field = fields[j];
+            if (field.app) {
+                lines.push("<APP PROGRAMID=\"QTHLocator\" FIELDNAME=\"" + field.name + "\" TYPE=\"I\">"
+                           + xmlEscape(field.value) + "</APP>");
+            } else {
+                lines.push("<" + field.name + ">" + xmlEscape(field.value) + "</" + field.name + ">");
+            }
         }
-
-        var callSign = text(record.stationCallSign);
-        adxField(lines, "CALL", ascii(callSign));
-        if (!isAscii(callSign)) {
-            adxAppField(lines, "CALL_INTL", callSign);
-        }
-        adxField(lines, "GRIDSQUARE", adxLocator(record.stationGridSquare));
-        adxTextField(lines, "QTH", "QTH_INTL", text(record.stationPlace));
-        adxAppField(lines, "STATION_TYPE", text(record.stationLocation));
-
-        // PMR 446 is FM in the 70cm band; the exact channel is not known
-        var band = text(record.band);
-        if (band.toUpperCase() === "PMR") {
-            adxField(lines, "BAND", "70cm");
-            adxField(lines, "MODE", "FM");
-            adxAppField(lines, "BAND", band);
-        } else if (adifBands.indexOf(band.toLowerCase()) >= 0) {
-            adxField(lines, "BAND", band.toLowerCase());
-        } else {
-            adxAppField(lines, "BAND", band);
-        }
-
-        var myCallSign = text(record.myCallSign);
-        adxField(lines, "STATION_CALLSIGN", ascii(myCallSign));
-        if (!isAscii(myCallSign)) {
-            adxAppField(lines, "STATION_CALLSIGN_INTL", myCallSign);
-        }
-        adxField(lines, "MY_GRIDSQUARE", adxLocator(record.myGridSquare));
-        adxField(lines, "MY_ALTITUDE", altitude(record.myAltitude));
-        adxTextField(lines, "MY_CITY", "MY_CITY_INTL", text(record.myPlace));
-        adxAppField(lines, "MY_STATION_TYPE", text(record.myLocation));
-        adxTextField(lines, "COMMENT", "COMMENT_INTL", text(record.comment));
         lines.push("</RECORD>");
     }
     lines.push("</RECORDS>");
     lines.push("</ADX>");
+    return lines.join("\n") + "\n";
+}
+
+// length of a value in UTF-8 bytes, as ADI counts it
+function byteLength(value) {
+    var length = 0;
+    for (var i = 0; i < value.length; i++) {
+        var code = value.charCodeAt(i);
+        if (code < 0x80) {
+            length += 1;
+        } else if (code < 0x800) {
+            length += 2;
+        } else if (code >= 0xD800 && code <= 0xDBFF) {
+            length += 4;
+            i++; // the second half of a surrogate pair
+        } else {
+            length += 3;
+        }
+    }
+    return length;
+}
+
+// "<NAME:LENGTH>VALUE"
+function adiField(name, value) {
+    return "<" + name + ":" + byteLength(value) + ">" + value;
+}
+
+// ADI file (ADIF 3.1.5 text): ASCII only, so the _INTL fields are left out; one field per line, a record ends
+// with <EOR>; "now" is the time of the export
+function adi(records, now) {
+    var lines = [
+        "QTH Locator log export",
+        adiField("ADIF_VER", "3.1.5"),
+        adiField("CREATED_TIMESTAMP", utcDate(now) + " " + utcTime(now)),
+        adiField("PROGRAMID", "QTHLocator"),
+        "<EOH>"
+    ];
+    for (var i = 0; i < records.length; i++) {
+        lines.push("");
+        var fields = adifFields(records[i]);
+        for (var j = 0; j < fields.length; j++) {
+            var field = fields[j];
+            if (!field.intl) {
+                lines.push(adiField(field.app ? "APP_QTHLocator_" + field.name : field.name, ascii(field.value)));
+            }
+        }
+        lines.push("<EOR>");
+    }
     return lines.join("\n") + "\n";
 }

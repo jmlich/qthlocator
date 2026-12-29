@@ -199,5 +199,92 @@ check("adx of no records", context.adx([], new Date("2024-01-02T03:04:05Z")),
       "<CREATED_TIMESTAMP>20240102 030405</CREATED_TIMESTAMP>\n<PROGRAMID>QTHLocator</PROGRAMID>\n</HEADER>\n" +
       "<RECORDS>\n</RECORDS>\n</ADX>\n");
 
+check("byte length", ["", "abc", "Kuřim", "€", "🙂"].map(v => context.byteLength(v)),
+      ["", "abc", "Kuřim", "€", "🙂"].map(v => Buffer.byteLength(v, "utf8")));
+
+const expectedAdi = `QTH Locator log export
+<ADIF_VER:5>3.1.5
+<CREATED_TIMESTAMP:15>20241231 235959
+<PROGRAMID:10>QTHLocator
+<EOH>
+
+<QSO_DATE:8>20240817
+<TIME_ON:6>060500
+<CALL:13>Lisa Sudislav
+<GRIDSQUARE:6>JN89DX
+<QTH:8>Sudislav
+<APP_QTHLocator_STATION_TYPE:4>home
+<BAND:4>70cm
+<MODE:2>FM
+<APP_QTHLocator_BAND:3>PMR
+<STATION_CALLSIGN:10>Pepa Kurim
+<MY_GRIDSQUARE:8>JO70LR33
+<MY_ALTITUDE:4>1010
+<MY_CITY:6>Jested
+<APP_QTHLocator_MY_STATION_TYPE:8>portable
+<EOR>
+
+<QSO_DATE:8>20231231
+<TIME_ON:6>200000
+<QTH:2>/p
+<APP_QTHLocator_STATION_TYPE:8>Vartovna
+<APP_QTHLocator_BAND:2>CB
+<STATION_CALLSIGN:4>Pepa
+<EOR>
+
+<QSO_DATE:8>20231231
+<TIME_ON:6>233000
+<CALL:6>OK2XYZ
+<GRIDSQUARE:6>JO70TR
+<QTH:6>Snezka
+<APP_QTHLocator_STATION_TYPE:8>portable
+<BAND:2>2m
+<STATION_CALLSIGN:6>OK1ABC
+<MY_GRIDSQUARE:6>JN89HF
+<MY_CITY:4>Brno
+<APP_QTHLocator_MY_STATION_TYPE:4>home
+<COMMENT:1>?
+<EOR>
+
+<QSO_DATE:8>20240817
+<TIME_ON:6>090000
+<CALL:14>Jirka Hodonice
+<GRIDSQUARE:6>JN79FG
+<APP_QTHLocator_STATION_TYPE:6>mobile
+<BAND:4>70cm
+<MODE:2>FM
+<APP_QTHLocator_BAND:3>PMR
+<STATION_CALLSIGN:10>Pepa Kurim
+<MY_GRIDSQUARE:8>JO70LR33
+<MY_CITY:6>Jested
+<APP_QTHLocator_MY_STATION_TYPE:8>portable
+<COMMENT:15>R&S <test> "ok"
+<EOR>
+
+<CALL:6>Nobody
+<GRIDSQUARE:4>JN89
+<EOR>
+
+<EOR>
+`;
+const adi = context.adi(adxRecords, new Date("2024-12-31T23:59:59Z"));
+check("adi", adi.split("\n"), expectedAdi.split("\n"));
+check("adi is ASCII", /^[\x0A\x20-\x7E]*$/.test(adi), true);
+
+// every field: the length is the byte count of the value up to the next line break, and each record ends with <EOR>
+let fieldErrors = [];
+for (const line of adi.split("\n")) {
+    const match = /^<([A-Za-z_]+):(\d+)>(.*)$/.exec(line);
+    if (match && Buffer.byteLength(match[3], "utf8") !== Number(match[2])) {
+        fieldErrors.push(line);
+    }
+}
+check("adi field lengths", fieldErrors, []);
+check("adi records", adi.split("<EOR>").length - 1, adxRecords.length);
+check("adi header ends before the first field", adi.indexOf("<EOH>") < adi.indexOf("<QSO_DATE"), true);
+check("adi of no records", context.adi([], new Date("2024-01-02T03:04:05Z")),
+      "QTH Locator log export\n<ADIF_VER:5>3.1.5\n<CREATED_TIMESTAMP:15>20240102 030405\n" +
+      "<PROGRAMID:10>QTHLocator\n<EOH>\n");
+
 console.log(failed === 0 ? "all checks pass" : failed + " checks fail");
 process.exit(failed ? 1 : 0);
