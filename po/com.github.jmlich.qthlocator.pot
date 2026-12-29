@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.github.jmlich.qthlocator\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 15:32+0100\n"
+"POT-Creation-Date: 2026-12-29 19:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -33,7 +33,7 @@ msgstr ""
 msgid "Set date and time"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:121
+#: ../qml/AddToLogPage.qml:121 ../qml/ExportPage.qml:128
 msgid "Band"
 msgstr ""
 
@@ -41,11 +41,11 @@ msgstr ""
 msgid "e.g. PMR or UHF"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:131
+#: ../qml/AddToLogPage.qml:131 ../qml/ExportPage.qml:121
 msgid "Your call sign"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:140
+#: ../qml/AddToLogPage.qml:140 ../qml/ExportPage.qml:122
 msgid "Your station type"
 msgstr ""
 
@@ -53,7 +53,7 @@ msgstr ""
 msgid "home, mobile, or portable"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:150
+#: ../qml/AddToLogPage.qml:150 ../qml/ExportPage.qml:123
 msgid "Your place"
 msgstr ""
 
@@ -61,7 +61,7 @@ msgstr ""
 msgid "e.g. Mount Everest"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:160
+#: ../qml/AddToLogPage.qml:160 ../qml/ExportPage.qml:124
 msgid "Your altitude"
 msgstr ""
 
@@ -69,7 +69,7 @@ msgstr ""
 msgid "in meters"
 msgstr ""
 
-#: ../qml/AddToLogPage.qml:169
+#: ../qml/AddToLogPage.qml:169 ../qml/ExportPage.qml:125
 msgid "Your locator"
 msgstr ""
 
@@ -103,6 +103,66 @@ msgstr ""
 
 #: ../qml/AddToLogPage.qml:229
 msgid "Save"
+msgstr ""
+
+#: ../qml/ExportPage.qml:41
+msgid "Copied: %1"
+msgstr ""
+
+#: ../qml/ExportPage.qml:55 ../qml/LogPage.qml:35
+msgid "Export"
+msgstr ""
+
+#: ../qml/ExportPage.qml:76
+msgid "Contacts"
+msgstr ""
+
+#: ../qml/ExportPage.qml:85
+msgid "All contacts (%1)"
+msgstr ""
+
+#: ../qml/ExportPage.qml:97
+msgid "Diary form on cbpmr.cz"
+msgstr ""
+
+#: ../qml/ExportPage.qml:108
+msgid "Tap a value to copy it."
+msgstr ""
+
+#: ../qml/ExportPage.qml:126
+msgid "Start date"
+msgstr ""
+
+#: ../qml/ExportPage.qml:127
+msgid "Start time"
+msgstr ""
+
+#: ../qml/ExportPage.qml:155
+msgid "Contacts, one per line"
+msgstr ""
+
+#: ../qml/ExportPage.qml:178
+msgid "Copy contacts"
+msgstr ""
+
+#: ../qml/ExportPage.qml:191
+msgid "ADX file (ADIF in XML)"
+msgstr ""
+
+#: ../qml/ExportPage.qml:202
+msgid "Save and share ADX file"
+msgstr ""
+
+#: ../qml/ExportPage.qml:208
+msgid "Cannot save %1"
+msgstr ""
+
+#: ../qml/ExportPage.qml:211
+msgid "Saved to %1"
+msgstr ""
+
+#: ../qml/ExportPage.qml:243
+msgid "Share ADX file"
 msgstr ""
 
 #: ../qml/LogPage.qml:31 ../qml/Main.qml:84
