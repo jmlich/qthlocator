@@ -1,12 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import QtQuick 2.9
+import QtQml 2.12
 //import "functions.js" as F
 import "geom.js" as G
 
 Rectangle {
     id: pinchmap
     property bool mapTileVisible: true
+
+    // debug lines of every update and paint; on with QT_LOGGING_RULES="qthlocator.paint.debug=true"
+    LoggingCategory {
+        id: paintLog
+        name: "qthlocator.paint"
+        defaultLogLevel: LoggingCategory.Warning
+    }
     property bool mapAirspaceVisible: false
 
     property real zoomLevel: 7
@@ -213,7 +221,7 @@ Rectangle {
         var start = getCoordFromScreenpoint(0, 0);
         var end = getCoordFromScreenpoint(pinchmap.width, pinchmap.height);
         canvas.requestPaint();
-        console.debug("Update requested.");
+        console.debug(paintLog, "Update requested.");
     }
 
     function requestUpdateDetails() {
@@ -512,7 +520,7 @@ Rectangle {
         renderStrategy: Canvas.Immediate
 
         onPaint: {
-            console.time("canvas-onPaint");
+            var paintStart = Date.now();
             var ctx = canvas.getContext("2d");
             ctx.save();
             ctx.lineCap = "butt";
@@ -528,7 +536,7 @@ Rectangle {
                 ctx.beginPath();
                 ctx.strokeRect(first[0], first[1], second[0] - first[0], second[1] - first[1]);
             }
-            console.timeEnd("canvas-onPaint");
+            console.debug(paintLog, "canvas-onPaint: " + (Date.now() - paintStart) + "ms");
         }
     }
 
