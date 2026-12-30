@@ -4,16 +4,16 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
-# Jozef Mlích <jmlich83@gmail.com>, 2025
+# Jozef Mlích <jmlich83@gmail.com>, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: com.github.jmlich.qthlocator\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-02-02 11:11+0000\n"
+"POT-Creation-Date: 2026-12-29 15:32+0100\n"
 "PO-Revision-Date: 2024-06-23 07:16+0000\n"
-"Last-Translator: Jozef Mlích <jmlich83@gmail.com>, 2025\n"
+"Last-Translator: Jozef Mlích <jmlich83@gmail.com>, 2026\n"
 "Language-Team: Czech (https://app.transifex.com/jozef-mlich/teams/194311/cs/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -23,7 +23,7 @@ msgstr ""
 
 #: ../qml/AddToLogPage.qml:48
 msgid "Contact details"
-msgstr "Detaily spojení"
+msgstr "Detaily o spojení"
 
 #: ../qml/AddToLogPage.qml:61
 msgid "Date and time"
@@ -43,7 +43,7 @@ msgstr "Pásmo"
 
 #: ../qml/AddToLogPage.qml:127
 msgid "e.g. PMR or UHF"
-msgstr "např PMR/UHF"
+msgstr "např PMR nebo UHF"
 
 #: ../qml/AddToLogPage.qml:131
 msgid "Your call sign"
@@ -51,11 +51,11 @@ msgstr "Váš volací znak"
 
 #: ../qml/AddToLogPage.qml:140
 msgid "Your station type"
-msgstr "Typ vaší stanice"
+msgstr "Typ Vaši stanice"
 
-#: ../qml/AddToLogPage.qml:146 ../qml/AddToLogPage.qml:196
+#: ../qml/AddToLogPage.qml:146 ../qml/AddToLogPage.qml:195
 msgid "home, mobile, or portable"
-msgstr "home, mobile nebo portable"
+msgstr "domáci, mobilní nebo přenosná"
 
 #: ../qml/AddToLogPage.qml:150
 msgid "Your place"
@@ -77,7 +77,7 @@ msgstr "v metrech"
 msgid "Your locator"
 msgstr "Váš lokátor"
 
-#: ../qml/AddToLogPage.qml:175 ../qml/AddToLogPage.qml:217
+#: ../qml/AddToLogPage.qml:175 ../qml/AddToLogPage.qml:216
 msgid "e.g. JN89GE"
 msgstr "např.: JN89GE"
 
@@ -89,23 +89,23 @@ msgstr "Volací znak stanice"
 msgid "Station type"
 msgstr "Typ stanice"
 
-#: ../qml/AddToLogPage.qml:200
+#: ../qml/AddToLogPage.qml:199
 msgid "Station place"
 msgstr "Místo stanice"
 
-#: ../qml/AddToLogPage.qml:205
+#: ../qml/AddToLogPage.qml:204
 msgid "e.g. Mont Blanc"
 msgstr "např. Mont Blanc"
 
-#: ../qml/AddToLogPage.qml:210
+#: ../qml/AddToLogPage.qml:209
 msgid "Station locator"
 msgstr "Lokátor stanice"
 
-#: ../qml/AddToLogPage.qml:222
+#: ../qml/AddToLogPage.qml:221
 msgid "Comment"
 msgstr "Poznámka"
 
-#: ../qml/AddToLogPage.qml:230
+#: ../qml/AddToLogPage.qml:229
 msgid "Save"
 msgstr "Uložit"
 
@@ -131,57 +131,64 @@ msgstr "Zeměpisná délka: %1"
 
 #: ../qml/Main.qml:134
 msgid "QTH: <b>%1</b>%2"
-msgstr "QTH: <b>%1</b>%2"
+msgstr "QTHL <b>%1</b>%2"
 
 #: ../qml/Main.qml:144
 msgid "Contacted station"
-msgstr "Protistanice"
+msgstr "Kontaktovaná stanice"
 
-#: ../qml/Main.qml:175
-msgid "Distance: %1, bearing: %2"
-msgstr "Vzdálenost: %1, směr: %2"
-
-#: ../qml/Main.qml:193
-msgid "Add to log"
-msgstr "Přidat do deníku"
-
-#: ../qml/PinchMap.qml:336
-msgid "Ready"
-msgstr "Připraveno"
-
-#: ../qml/PinchMap.qml:339
-msgid "Not set"
-msgstr "Není nastaveno"
-
-#: ../qml/PinchMap.qml:342
-msgid "Error"
-msgstr "Chyba"
-
-#: ../qml/PinchMap.qml:345
-msgid "Loading…"
-msgstr "Načítá se ..."
-
-#: ../qml/PinchMap.qml:348
-msgid "Unknown error"
-msgstr "Neznámá chyba"
-
+#: ../qml/Main.qml:188
 msgid "Call sign"
-msgstr "Volací znak"
+msgstr "Volací značka"
 
+#: ../qml/Main.qml:188
 msgid "e.g. Pepa"
 msgstr "např. Pepa"
 
+#: ../qml/Main.qml:189
 msgid "Type"
 msgstr "Typ"
 
+#: ../qml/Main.qml:190
 msgid "Place"
 msgstr "Místo"
 
+#: ../qml/Main.qml:190
 msgid "e.g. Vartovna"
 msgstr "např. Vartovna"
 
+#: ../qml/Main.qml:191
 msgid "Locator"
 msgstr "Lokátor"
 
+#: ../qml/Main.qml:191
 msgid "e.g. JN89XG"
-msgstr "např. JN89XG"
+msgstr "např. JN80XG"
+
+#: ../qml/Main.qml:233
+msgid "Distance: %1, bearing: %2"
+msgstr "Vzdálenost: %1, směr %2"
+
+#: ../qml/Main.qml:251
+msgid "Add to log"
+msgstr "Přidat do deníku"
+
+#: ../qml/PinchMap.qml:386
+msgid "Ready"
+msgstr "Připraveno"
+
+#: ../qml/PinchMap.qml:389
+msgid "Not set"
+msgstr "Není nastaveno"
+
+#: ../qml/PinchMap.qml:392
+msgid "Error"
+msgstr "Chyba"
+
+#: ../qml/PinchMap.qml:395
+msgid "Loading…"
+msgstr "Načítá se ..."
+
+#: ../qml/PinchMap.qml:398
+msgid "Unknown error"
+msgstr "Neznámá chyba"
